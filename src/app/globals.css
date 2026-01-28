@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  /* Fallback deep blue */
+  --foreground: #ffffff;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+@keyframes aurora-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aurora-bg {
+  background-size: 400% 400%;
+  animation: aurora-shift 20s ease infinite;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: background 1s ease-in-out;
+}
+
+.bg-default {
+  background-image: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+}
+
+.bg-sunny {
+  background-image: linear-gradient(-45deg, #ff9a9e, #fecfef, #f6d365, #fda085);
+}
+
+.bg-cold {
+  background-image: linear-gradient(-45deg, #a18cd1, #fbc2eb, #8fd3f4, #84fab0);
+}
+
+.bg-rainy {
+  background-image: linear-gradient(-45deg, #373b44, #4286f4, #373b44, #000000);
+}
+
+.bg-night {
+  background-image: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #4b6cb7);
+}
+
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
